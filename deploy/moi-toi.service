@@ -1,0 +1,21 @@
+# Chép vào /etc/systemd/system/moi-toi.service
+[Unit]
+Description=Moi Toi
+After=network-online.target
+
+[Service]
+User=moitoi
+EnvironmentFile=/etc/moi-toi.env
+ExecStart=/opt/moi-toi/venv/bin/moi-toi serve --port 8600
+Restart=always
+RestartSec=3
+StateDirectory=moi-toi
+StateDirectoryMode=0750
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

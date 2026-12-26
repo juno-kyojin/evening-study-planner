@@ -1,0 +1,40 @@
+[project]
+name = "moi-toi"
+version = "0.3.0"
+description = "Lịch học cho người đi làm, chỉ rảnh buổi tối và cuối tuần"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30", "tzdata>=2024.1"]
+
+[project.scripts]
+moi-toi = "moi_toi.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["moi_toi"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+    "hypothesis>=6",
+    "playwright>=1.45",
+    "ruff>=0.6",
+    "pytest-xdist>=3.9.0",
+]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+ignore = ["S101", "S608"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["e2e: chạy trên trình duyệt thật"]

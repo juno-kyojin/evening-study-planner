@@ -1,0 +1,8 @@
+# Caddy tự lấy và gia hạn chứng chỉ HTTPS. Đổi tên miền cho đúng.
+moitoi.example.com {
+	encode zstd gzip
+	request_body {
+		max_size 100KB
+	}
+	reverse_proxy 127.0.0.1:8600
+}

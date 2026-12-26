@@ -1,0 +1,5 @@
+#!/bin/sh
+# Lệnh quản trị trên máy chủ, dùng đúng cấu hình của dịch vụ. Ví dụ: sudo moi-toi-admin clean
+# Cài: sudo install -m 755 deploy/moi-toi-admin /usr/local/bin/
+exec systemd-run --quiet --pipe --wait --collect -p User=moitoi -p EnvironmentFile=/etc/moi-toi.env \
+  -p WorkingDirectory=/var/lib/moi-toi -p UMask=0077 /opt/moi-toi/venv/bin/moi-toi "$@"

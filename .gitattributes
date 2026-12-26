@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.woff2 binary
+moi_toi/web/** linguist-generated
+tests/axe.min.js linguist-vendored
