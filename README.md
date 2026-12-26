@@ -21,8 +21,8 @@ Dùng ngay không cần tài khoản. Muốn mở trên máy khác thì lưu b�
 Cần [uv](https://docs.astral.sh/uv/). Giao diện đã dựng sẵn nên không cần Node.
 
 ```bash
-git clone https://github.com/juno-kyojin/moi-toi.git
-cd moi-toi
+git clone https://github.com/juno-kyojin/evening-study-planner.git
+cd evening-study-planner
 uv sync
 uv run moi-toi serve
 ```
