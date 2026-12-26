@@ -77,6 +77,10 @@ npm test
 
 Nothing needs configuring for personal use. Settings for a public server are listed in the [Vietnamese README](README.vi.md#cấu-hình), and the [deployment guide](TRIEN-KHAI.md), also in Vietnamese, covers systemd and Caddy. Neither that setup nor the `Dockerfile` has been tried on a real server yet.
 
-## Credits
+## License
 
-Hanken Grotesk is used under the SIL Open Font License 1.1 (see `ui/public/font-OFL.txt`). Icons are from Phosphor, under the MIT license.
+[MIT](LICENSE). Third-party parts keep their own licenses:
+
+- Hanken Grotesk font: SIL Open Font License 1.1, see `ui/public/font-OFL.txt`
+- Phosphor icons: MIT
+- axe-core, used only in tests: MPL 2.0

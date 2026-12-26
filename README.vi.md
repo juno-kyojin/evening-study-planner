@@ -93,6 +93,10 @@ Chỉ chạy một tiến trình, vì giới hạn số lần thử và hàng đ
 - Thông báo đẩy. Hiện nhắc giờ học qua lịch điện thoại.
 - Chưa chạy thử trên máy chủ thật, `Dockerfile` cũng chưa dựng thử.
 
-## Ghi công
+## Giấy phép
 
-Phông chữ Hanken Grotesk theo giấy phép SIL OFL 1.1, xem `ui/public/font-OFL.txt`. Biểu tượng Phosphor theo giấy phép MIT.
+[MIT](LICENSE). Những phần của bên khác giữ giấy phép riêng:
+
+- Phông chữ Hanken Grotesk: SIL OFL 1.1, xem `ui/public/font-OFL.txt`
+- Biểu tượng Phosphor: MIT
+- axe-core, chỉ dùng khi test: MPL 2.0

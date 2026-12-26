@@ -1,6 +1,6 @@
 FROM python:3.13-slim
 WORKDIR /app
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE ./
 COPY moi_toi ./moi_toi
 RUN pip install --no-cache-dir . && useradd --create-home web && mkdir /data && chown web /data
 USER web
