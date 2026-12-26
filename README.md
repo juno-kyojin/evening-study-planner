@@ -1,24 +1,28 @@
-# Mỗi Tối
+# Evening Study Planner
 
-Web xếp lịch học cho người đi làm, chỉ rảnh buổi tối và cuối tuần. Bạn khai giờ rảnh và tự đặt các môn đang học. Mỗi Tối xếp buổi nào học môn nào, theo dõi tiến độ và nhắc khi nên bù bài.
+[Tiếng Việt](README.vi.md)
 
-![Lịch tuần với dữ liệu mẫu](docs/tuan.png)
+A web app for people who work all day and study in the evenings. Tell it when you are free and what you are learning, and it builds the week for you, tracks your progress and offers a catch-up session when you miss one.
 
-## Có gì
+The interface is in Vietnamese, where the app is called *Mỗi Tối* ("every evening").
 
-- **Lịch tự xếp quanh giờ rảnh.** Kéo thả để dời buổi. Khoảng giữa ngày bạn đi làm được gấp gọn.
-- **Môn học do bạn đặt.** Tên, biểu tượng, chủ đề, điểm mục tiêu và ngày thi đều tự nhập. Dán được cả mục lục sách vào làm danh sách chủ đề.
-- **Không dồn nợ.** Lỡ một buổi thì bù vào khung dự phòng. Lỡ nhiều thì cho qua.
-- **Đồng hồ học.** Tải lại trang hay học qua nửa đêm vẫn đếm đúng.
-- **Tiến độ.** Số giờ mỗi tuần, các buổi đã giữ được, điểm đề thử, hạn chứng chỉ.
-- **Lịch Việt Nam.** Có âm lịch và nút nghỉ Tết.
-- **Lịch trên điện thoại.** Buổi học hiện trong Google Calendar hoặc lịch iPhone, nhắc trước 10 phút.
+![A week in the planner, with sample data](docs/tuan.png)
 
-Dùng ngay không cần tài khoản. Muốn mở trên máy khác thì lưu bằng email.
+## Features
 
-## Chạy thử
+- **A schedule built around your free time.** Drag sessions to move them. The hours you spend at work are folded away.
+- **Your own subjects.** You choose the name, icon, topics, target score and exam date. Paste a book's table of contents to create a topic list.
+- **No growing backlog.** Miss one session and it can move to a spare slot that week. Miss more and the app suggests letting them go.
+- **A study timer that keeps counting** through page reloads and past midnight.
+- **Progress you can check.** Weekly hours, sessions kept, practice test scores and certificate expiry dates.
+- **Vietnamese calendar.** Lunar dates, and one button to take Tết off.
+- **Phone calendar feed.** Sessions show up in Google Calendar or on an iPhone, with a reminder 10 minutes before.
 
-Cần [uv](https://docs.astral.sh/uv/). Giao diện đã dựng sẵn nên không cần Node.
+You can start without an account, and add an email later to open the plan on another device.
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/). The interface is already built, so Node is not required.
 
 ```bash
 git clone https://github.com/juno-kyojin/evening-study-planner.git
@@ -27,70 +31,52 @@ uv sync
 uv run moi-toi serve
 ```
 
-Mở http://127.0.0.1:8600. Dữ liệu nằm ở `data/moitoi.db`. Trên Windows, sau `uv sync` có thể bấm đúp `chay.cmd`.
+Open http://127.0.0.1:8600 and press **Xem lịch mẫu** to look around with sample data. Your own data is stored in `data/moitoi.db`.
 
-## Kiểm thử
+## How the schedule is built
+
+Free slots of 2.5 hours or more are split between two subjects; shorter ones hold one. The planner gives the longest session to the subject that is furthest behind, then keeps changing and swapping sessions while the result improves. It balances three things: hours close to what you asked for, no repeated subject within a day, and few back-to-back days on the same subject. The same input always gives the same week.
+
+The code is in [`moi_toi/planner.py`](moi_toi/planner.py) and has no dependencies.
+
+## Tests
 
 ```bash
 uv run pytest -n 6
 ```
 
-Bộ test gồm phần lõi, API, thao tác ngẫu nhiên nhiều tuần liền, và các luồng dùng trên Chrome thật: máy tính, điện thoại, nền tối, chữ phóng to, khả năng tiếp cận (axe) và mất mạng. Máy không có Chrome thì phần trình duyệt tự bỏ qua.
+The suite covers the core logic, the API, weeks of random actions checked against rules that must always hold, and full user flows in a real Chrome: desktop, phone, dark mode, enlarged text, accessibility (axe) and lost connections. Browser tests are skipped if Chrome is not installed.
 
-## Cấu trúc
+## Project layout
 
-Máy chủ dùng Python, FastAPI và SQLite. Giao diện dùng React, TypeScript, Tailwind, Radix, Recharts và dnd-kit.
+The server uses Python, FastAPI and SQLite. The interface uses React, TypeScript, Tailwind, Radix, Recharts and dnd-kit.
 
-| Tệp | Việc |
+| Path | Purpose |
 |---|---|
-| `moi_toi/planner.py` | Xếp môn vào khung giờ, không phụ thuộc gì khác |
-| `moi_toi/stats.py` | Đánh giá điểm thử, mốc chứng chỉ |
-| `moi_toi/lunar.py` | Âm lịch và ngày Tết |
-| `moi_toi/service.py` | Nghiệp vụ: lịch, buổi học, học bù, tiến độ, lịch điện thoại |
-| `moi_toi/auth.py` | Mật khẩu, phiên đăng nhập, giới hạn số lần thử |
-| `moi_toi/app.py` | Địa chỉ HTTP và kiểm tra dữ liệu vào |
-| `moi_toi/db.py` | SQLite, nâng cấp lược đồ, sao lưu |
-| `moi_toi/mail.py` | Gửi email đặt lại mật khẩu |
-| `ui/src/` | Mã nguồn giao diện |
-| `moi_toi/web/` | Giao diện đã dựng từ `ui/`. Đừng sửa tay |
+| `moi_toi/planner.py` | Places subjects into free slots |
+| `moi_toi/service.py` | Plans, sessions, catch-up, progress, calendar feed |
+| `moi_toi/stats.py` | Practice scores and certificate dates |
+| `moi_toi/lunar.py` | Lunar calendar and Tết |
+| `moi_toi/app.py` | HTTP routes and input validation |
+| `moi_toi/auth.py` | Passwords, sessions, rate limits |
+| `moi_toi/db.py` | SQLite schema, migrations, backups |
+| `ui/src/` | Interface source |
+| `moi_toi/web/` | Built interface, generated from `ui/` |
 
-### Lịch được xếp thế nào
-
-Khung từ 2,5 giờ được cắt làm hai, khung ngắn hơn giữ một môn. Thuật toán giao buổi dài nhất cho môn còn thiếu giờ nhất, rồi đổi hoặc hoán vị từng buổi chừng nào tổng sai lệch còn giảm. Sai lệch gồm số giờ lệch so với mong muốn, học trùng môn trong một ngày và học một môn hai ngày liền. Cùng đầu vào luôn cho cùng lịch.
-
-## Sửa giao diện
-
-Cần Node 22 trở lên. Chạy máy chủ Python trước, rồi:
+To work on the interface you need Node 22 or newer. Start the Python server first, then:
 
 ```bash
 cd ui
 npm install
-npm run dev      # xem thay đổi ngay khi sửa
-npm run build    # kiểm tra kiểu, dựng và ghi vào moi_toi/web
+npm run dev      # live preview
+npm run build    # type-check and write to moi_toi/web
 npm test
 ```
 
-## Cấu hình
+## Hosting it for others
 
-Chạy cho riêng mình thì không cần đặt gì. Mở cho người khác dùng thì xem [TRIEN-KHAI.md](TRIEN-KHAI.md).
+Nothing needs configuring for personal use. Settings for a public server are listed in the [Vietnamese README](README.vi.md#cấu-hình), and the [deployment guide](TRIEN-KHAI.md), also in Vietnamese, covers systemd and Caddy. Neither that setup nor the `Dockerfile` has been tried on a real server yet.
 
-| Biến môi trường | Ý nghĩa |
-|---|---|
-| `MOITOI_DB` | Đường dẫn cơ sở dữ liệu |
-| `MOITOI_BACKUP` | Thư mục sao lưu hằng ngày, mặc định là `backup` cạnh cơ sở dữ liệu |
-| `MOITOI_SECURE=1` | Cookie chỉ gửi qua HTTPS. Bắt buộc khi có tên miền |
-| `MOITOI_PROXY` | Địa chỉ của proxy ngược, ví dụ `127.0.0.1` |
-| `MOITOI_URL` | Địa chỉ công khai, dùng trong email |
-| `MOITOI_CONTACT` | Địa chỉ liên hệ hiện ở trang Riêng tư |
-| `MOITOI_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM`, `_SECURITY` | Máy chủ gửi email đặt lại mật khẩu |
+## Credits
 
-Chỉ chạy một tiến trình, vì giới hạn số lần thử và hàng đợi ghi nằm trong bộ nhớ.
-
-## Chưa có
-
-- Thông báo đẩy. Hiện nhắc giờ học qua lịch điện thoại.
-- Chưa chạy thử trên máy chủ thật, `Dockerfile` cũng chưa dựng thử.
-
-## Ghi công
-
-Phông chữ Hanken Grotesk theo giấy phép SIL OFL 1.1, xem `ui/public/font-OFL.txt`. Biểu tượng Phosphor theo giấy phép MIT.
+Hanken Grotesk is used under the SIL Open Font License 1.1 (see `ui/public/font-OFL.txt`). Icons are from Phosphor, under the MIT license.
